@@ -1,11 +1,13 @@
 defmodule Clock.Adapter.Target do
   defstruct [:time, :spi]
 
+  @interval 1_000
+
   alias Clock.Core
   alias Circuits.SPI
 
   def open(bus, time) do
-    :timer.send_interval(1_000, :tick)
+    :timer.send_interval(@interval, :tick)
 
     bus = bus || hd(SPI.bus_names())
 
